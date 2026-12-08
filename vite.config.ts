@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import sitemap from "vite-plugin-sitemap";
+import { cloudflare } from "@cloudflare/vite-plugin";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -20,6 +21,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      cloudflare({ viteEnvironment: { name: "worker" } }),
       {
         name: "html-transform",
         transformIndexHtml(html) {
@@ -59,6 +61,9 @@ export default defineConfig(({ mode }) => {
     ],
     resolve: {
       tsconfigPaths: true,
+    },
+    environments: {
+      worker: { build: { sourcemap: true } },
     },
     build: {
       rollupOptions: {

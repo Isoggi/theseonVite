@@ -29,3 +29,7 @@ dist-ssr
 # For production - the following app will not be pushed to Git
 # package-lock.json
 .env
+
+# For Cloudflare
+.wrangler
+.dev.vars*

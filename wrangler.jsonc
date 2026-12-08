@@ -1,0 +1,8 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "theseonvite",
+  "compatibility_date": "2026-12-08",
+  "assets": {
+    "not_found_handling": "single-page-application",
+  },
+}
